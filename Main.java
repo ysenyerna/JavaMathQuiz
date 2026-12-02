@@ -58,9 +58,9 @@ public class Main {
 
 	// Asks the user a math question. Returns true if they answered correctly
 	private static Boolean askQuestion() {
-		// TODO: insert logic for generating and asking questions
-
-		return false;
+		Question question = new Question();
+		int input = getIntInput(question.questionString);
+		return input == question.answer;
 	}
 
 	// Prompts the user to enter an integer
