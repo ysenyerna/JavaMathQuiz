@@ -52,6 +52,8 @@ public class Main {
 		: score == highScore ? "You tied your high score." 
 		: "High score: " + highScore;
 		System.out.println(msg + "\n--------\n");
+		if (score > highScore)
+			highScore = score;
 
 		}
 	}
