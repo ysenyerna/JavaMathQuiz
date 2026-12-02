@@ -39,7 +39,7 @@ public class Question {
 	// Generates a substraction question
 	private void generateSubQuestion() {
 		int val1 = random.nextInt(1, 100);
-		int val2 = random.nextInt(1, val1);
+		int val2 = random.nextInt(1, val1 + 1);
 		answer = val1 - val2;
 		questionString = val1 + " - " + val2 + " = ";
 	}

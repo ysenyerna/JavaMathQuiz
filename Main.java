@@ -3,6 +3,7 @@ import java.util.Scanner;
 
 public class Main {
 
+	static ResultHandler resultHandler;
 	static Scanner scanner;
 	public static void main(String[] args) {
 		System.out.println("Java Math Quiz");
@@ -30,6 +31,7 @@ public class Main {
 
 			// Start the game
 			score = 0;
+			resultHandler = new ResultHandler();
 			while (true) {
 				// Ask the user a question
 				System.out.println("-----------");
@@ -51,10 +53,11 @@ public class Main {
 		String msg = score > highScore ? "New high score!" 
 		: score == highScore ? "You tied your high score." 
 		: "High score: " + highScore;
-		System.out.println(msg + "\n--------\n");
+		System.out.println(msg);
+		resultHandler.writeResults();
 		if (score > highScore)
 			highScore = score;
-
+		System.out.println("----------");
 		}
 	}
 
@@ -62,7 +65,14 @@ public class Main {
 	private static Boolean askQuestion() {
 		Question question = new Question();
 		int input = getIntInput(question.questionString);
-		return input == question.answer;
+		Boolean correct = input == question.answer;
+
+		// Log the question in the result handler
+		resultHandler.logQuestion(question);
+		if (!correct)
+			resultHandler.incorrectAnswer = input;
+
+		return correct;
 	}
 
 	// Prompts the user to enter an integer
